@@ -22,4 +22,21 @@ Hugesoft 旨在利用 AI 技术，以极小团队甚至个人的力量，复刻�
 
 ## Project Structure / 项目结构
 
-> Coming soon. / 尚在规划中，敬请期待。
+| Project | Description | Port | Tech Stack |
+|---------|-------------|------|------------|
+| [word/](./word/) | Document editor (对标 Microsoft Word) | 3001 | Next.js 15 + React 19 + Tailwind CSS |
+| [sheet/](./sheet/) | Spreadsheet editor (对标 Microsoft Excel) | 3002 | Next.js 15 + React 19 + Tailwind CSS |
+| [slide/](./slide/) | Presentation editor (对标 Microsoft PowerPoint) | 3003 | Next.js 15 + React 19 + Tailwind CSS |
+
+## Quick Start / 快速开始
+
+```bash
+# Word — 文档编辑器
+cd word && npm install && npm run dev
+
+# Sheet — 电子表格
+cd sheet && npm install && npm run dev
+
+# Slide — 演示文稿
+cd slide && npm install && npm run dev
+```

@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --word-blue: #2b579a;
+  --word-blue-light: #3a6bb5;
+  --word-toolbar-bg: #f3f3f3;
+  --word-toolbar-border: #d1d1d1;
+  --word-canvas-bg: #e8e8e8;
+  --word-page-shadow: 0 1px 4px rgba(0, 0, 0, 0.15), 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue",
+    Arial, sans-serif;
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* Menu bar styles */
+.menu-item {
+  @apply relative px-3 py-1 text-sm cursor-pointer rounded-sm select-none;
+}
+.menu-item:hover {
+  @apply bg-black/5;
+}
+.menu-item.active {
+  @apply bg-black/10;
+}
+
+.menu-dropdown {
+  @apply absolute top-full left-0 mt-0.5 bg-white border border-gray-200 rounded shadow-lg py-1 z-50 min-w-[200px];
+}
+.menu-dropdown-item {
+  @apply px-4 py-1.5 text-sm cursor-pointer hover:bg-blue-50 flex items-center gap-3;
+}
+.menu-dropdown-item .shortcut {
+  @apply ml-auto text-xs text-gray-400;
+}
+.menu-dropdown-divider {
+  @apply border-t border-gray-200 my-1;
+}
+
+/* Toolbar button styles */
+.toolbar-btn {
+  @apply flex items-center justify-center w-7 h-7 rounded-sm cursor-pointer text-gray-700 hover:bg-black/10 transition-colors duration-100;
+}
+.toolbar-btn:active {
+  @apply bg-black/15;
+}
+.toolbar-btn.active {
+  @apply bg-blue-100 text-blue-700;
+}
+.toolbar-btn:disabled {
+  @apply opacity-40 cursor-not-allowed;
+}
+
+.toolbar-separator {
+  @apply w-px h-6 bg-gray-300 mx-1;
+}
+
+.toolbar-select {
+  @apply h-7 px-2 text-sm border border-gray-300 rounded-sm bg-white cursor-pointer hover:border-gray-400 focus:outline-none focus:border-blue-400;
+}
+
+/* Editor styles */
+.editor-content {
+  @apply outline-none min-h-full;
+  font-family: "Calibri", "Segoe UI", Arial, sans-serif;
+  font-size: 11pt;
+  line-height: 1.5;
+  color: #333;
+  padding: 96px 96px 96px 96px;
+}
+
+.editor-content:empty::before {
+  content: "Start typing your document here...";
+  color: #999;
+  font-style: italic;
+  pointer-events: none;
+}
+
+/* Ruler styles */
+.ruler {
+  @apply h-6 bg-white border-b border-gray-300 flex items-end relative overflow-hidden;
+}
+
+.ruler-mark {
+  @apply absolute bottom-0 border-l border-gray-400;
+}
+
+/* Scrollbar styles */
+.editor-canvas::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+.editor-canvas::-webkit-scrollbar-track {
+  background: #f0f0f0;
+}
+.editor-canvas::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border: 3px solid #f0f0f0;
+  border-radius: 7px;
+}
+.editor-canvas::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Color picker */
+.color-picker-popup {
+  @apply absolute top-full left-0 mt-1 bg-white border border-gray-200 rounded shadow-lg p-2 z-50;
+}
+.color-swatch {
+  @apply w-5 h-5 rounded-sm cursor-pointer border border-gray-200 hover:scale-110 transition-transform;
+}
